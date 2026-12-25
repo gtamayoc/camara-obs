@@ -1,0 +1,30 @@
+# Normalize line endings across platforms
+* text=auto
+
+*.py text eol=lf
+*.pyi text eol=lf
+*.rs text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.ps1 text eol=crlf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.exe binary
+*.dll binary
+*.pyd binary
+*.pdb binary
+*.tflite binary
+
+# Exclude repository-only files from release archives
+.github export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore
+tasks export-ignore
+tests export-ignore

@@ -1,0 +1,99 @@
+[project]
+name = "camara-obs"
+version = "0.2.0"
+description = "Real-time OBS Studio silhouette cutout with Rust/PyO3, animated outlines, transparent Spout2 RGBA output, and Canon EDSDK support"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Giuseppe", email = "gtamayoc@ufpso.edu.co" }]
+requires-python = ">=3.12,<3.13"
+keywords = [
+    "obs",
+    "obs-studio",
+    "spout2",
+    "webcam",
+    "background-removal",
+    "segmentation",
+    "mediapipe",
+    "pyo3",
+    "rust",
+    "pyside6",
+    "canon-edsdk",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Rust",
+    "Topic :: Multimedia :: Video :: Capture",
+]
+dependencies = [
+    "mediapipe>=0.10.14",
+    "numpy>=1.26,<3",
+    "opencv-python>=4.9",
+    "pydantic>=2.7",
+    "PySide6>=6.7",
+    "pyvirtualcam>=0.11",
+    "SpoutGL>=0.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "maturin>=1.7,<2.0",
+    "mypy>=1.11",
+    "pytest>=8.3",
+    "pytest-qt>=4.4",
+    "ruff>=0.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/gtamayoc/camara-obs"
+Repository = "https://github.com/gtamayoc/camara-obs"
+Issues = "https://github.com/gtamayoc/camara-obs/issues"
+Changelog = "https://github.com/gtamayoc/camara-obs/blob/main/CHANGELOG.md"
+
+[project.scripts]
+camara-obs = "camara_obs.app:main"
+
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[tool.maturin]
+python-source = "src"
+manifest-path = "rust/camara_obs_native/Cargo.toml"
+module-name = "camara_obs._native"
+features = ["extension-module"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+extend-exclude = ["rust"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = [
+    "cv2",
+    "cv2.*",
+    "mediapipe",
+    "mediapipe.*",
+    "pyvirtualcam",
+    "pyvirtualcam.*",
+    "SpoutGL",
+    "SpoutGL.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

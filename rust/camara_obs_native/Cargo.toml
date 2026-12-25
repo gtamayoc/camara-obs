@@ -1,0 +1,17 @@
+[package]
+name = "camara_obs_native"
+version = "0.2.0"
+edition = "2021"
+description = "Núcleo nativo Rust (PyO3) de composición RGBA/Chroma y contornos animados para Camara OBS"
+
+[lib]
+name = "_native"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+extension-module = ["pyo3/extension-module"]
+
+[dependencies]
+pyo3 = "0.23"
+numpy = "0.23"

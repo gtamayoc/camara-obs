@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support & Usage Questions
+    url: https://github.com/gtamayoc/camara-obs/blob/main/SUPPORT.md
+    about: Check setup guides, troubleshooting steps, and how to ask for help.
+  - name: Security Vulnerability
+    url: https://github.com/gtamayoc/camara-obs/security/advisories/new
+    about: Please report security vulnerabilities privately, never in a public issue.
+  - name: OBS Spout2 Plugin Releases
+    url: https://github.com/Off-World-Live/obs-spout2-plugin/releases
+    about: Download or report issues with the upstream obs-spout2-plugin installer.

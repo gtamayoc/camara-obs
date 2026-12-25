@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-windows:
+    name: Build, Lint & Test (Windows)
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust/camara_obs_native -> target
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: uv sync --locked --python 3.12
+
+      - name: Check Rust formatting
+        run: cargo fmt --manifest-path rust/camara_obs_native/Cargo.toml -- --check
+
+      - name: Run Clippy
+        run: cargo clippy --manifest-path rust/camara_obs_native/Cargo.toml -- -D warnings
+
+      - name: Run Rust unit tests
+        env:
+          PYO3_PYTHON: ${{ github.workspace }}\.venv\Scripts\python.exe
+        run: cargo test --manifest-path rust/camara_obs_native/Cargo.toml
+
+      - name: Build native extension (release)
+        run: uv run maturin develop --release
+
+      - name: Run Ruff
+        run: uv run ruff check .
+
+      - name: Run Mypy
+        run: uv run mypy src
+
+      - name: Run Pytest (headless Qt)
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: uv run pytest -v
